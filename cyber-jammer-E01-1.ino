@@ -49,7 +49,7 @@ void initTwo(){
   sp->begin();
 
   if (radio1.begin(sp)) {
-    Serial.println("radio1 Started !!!------------------------------------------------------------------------");
+    //Serial.println("radio1 Started !!!------------------------------------------------------------------------");
     radio1.setAutoAck(false);
     radio1.stopListening(); //transmisson mode
     radio1.setRetries(0, 0);
@@ -63,7 +63,7 @@ void initTwo(){
   }
   
   if (radio2.begin(sp)) {
-    Serial.println("radio2 Started !!!------------------------------------------------------------------------");
+    //Serial.println("radio2 Started !!!------------------------------------------------------------------------");
     radio2.setAutoAck(false);
     radio2.stopListening();
     radio2.setRetries(0, 0);

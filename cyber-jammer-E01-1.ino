@@ -91,8 +91,9 @@ void jammingWifiExperiment2(){
 }
 
 void jammingBluetoothExperiment2(){
-  int randomIndex1 = random(0, sizeof(bluetooth_channels) / sizeof(bluetooth_channels[0]) / 2);
-  int randomIndex2 = random(sizeof(bluetooth_channels) / sizeof(bluetooth_channels[0]) / 2, sizeof(bluetooth_channels) / sizeof(bluetooth_channels[0]));
+  byte length = sizeof(bluetooth_channels) / sizeof(bluetooth_channels[0]);
+  int randomIndex1 = random(0, length / 2);
+  int randomIndex2 = random(length / 2, length);
   channel1 = bluetooth_channels[randomIndex1];
   channel2 = bluetooth_channels[randomIndex2]; 
   radio1.setChannel(channel1);
@@ -100,8 +101,9 @@ void jammingBluetoothExperiment2(){
 }
 
 void jammingBLEExperiment2(){
-  int randomIndex1 = random(0, sizeof(ble_channels) / sizeof(ble_channels[0]) / 2);
-  int randomIndex2 = random(sizeof(ble_channels) / sizeof(ble_channels[0]) / 2, sizeof(ble_channels) / sizeof(ble_channels[0]));
+  byte length = sizeof(ble_channels) / sizeof(ble_channels[0]);
+  int randomIndex1 = random(0, length / 2);
+  int randomIndex2 = random(length / 2, length);
   channel1 = ble_channels[randomIndex1]; 
   channel2 = ble_channels[randomIndex2];
   radio1.setChannel(channel1);
@@ -130,21 +132,21 @@ void jammingBLEExperiment1(){
 }
 
 void jammingBluetooth(){
-  for(byte i = BLUETOOTH_START, j = BLUETOOTH_END / 2; i < BLUETOOTH_END / 2; i += BLUETOOTH_STEP, j += BLUETOOTH_STEP){
+  for(byte i = BLUETOOTH_START, j = BLUETOOTH_START + (BLUETOOTH_END - BLUETOOTH_START) / 2; i < BLUETOOTH_END / 2; i += BLUETOOTH_STEP, j += BLUETOOTH_STEP){
     radio1.setChannel(i);
     radio2.setChannel(j);
   }
 }
 
 void jammingBLE(){
-  for(byte i = BLE_START, j = BLE_END / 2; i < BLE_END / 2; i += BLE_STEP, j += BLE_STEP){
+  for(byte i = BLE_START, j = BLE_START + (BLE_END - BLE_START) / 2; i < BLE_END / 2; i += BLE_STEP, j += BLE_STEP){
     radio1.setChannel(i);
     radio2.setChannel(j);
   }
 }
 
 void jammingWifi(){
-  for(byte i = WIFI_START, j = WIFI_END / 2; i < WIFI_END / 2; i += WIFI_STEP, j += WIFI_STEP){
+  for(byte i = WIFI_START, j = WIFI_START + (WIFI_END - WIFI_START) / 2; i < WIFI_END / 2; i += WIFI_STEP, j += WIFI_STEP){
     radio1.setChannel(i);
     radio2.setChannel(j);
   }
@@ -158,7 +160,7 @@ void jammingAdvertisong(){
 }
 
 void setup() {
-  //Serial.begin(115200);
+  Serial.begin(115200);
 
   myTimer.setTimeout(180);
 
@@ -187,7 +189,7 @@ void loop() {
 
   switch(selectedMode){
   case 1:
-    //Serial.println("Nothing");
+    Serial.println("Nothing");
     break;
   case 2:
     jammingBluetooth();
